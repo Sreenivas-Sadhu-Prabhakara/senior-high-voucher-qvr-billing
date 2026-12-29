@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Senior-High Voucher (QVR) Billing &amp; Liquidation Desk · Open MSME</title>
+<meta name="description" content="A free, single-binary desktop tool for Philippine GASTPE/ESC and SHS Voucher schools: roster your grantees, price each claim as the lower of your fees and the published maximum, and assemble a PEAC/DepEd billing and liquidation packet that flags any beneficiary whose documents would be rejected. Runs offline on your own machine.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> QVR Billing &amp; Liquidation <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">GASTPE · ESC &amp; SHS Voucher · Philippines</p>
+    <h1>Senior-High Voucher (QVR) billing &amp; liquidation desk</h1>
+    <p class="lede">A participating private school enrols ESC grantees and SHS voucher beneficiaries, then has to bill and liquidate those subsidies to PEAC/DepEd with exact enrolment, retention and billing evidence. This keeps the roster, prices each claim, and assembles the packet — flagging any beneficiary whose documents would be rejected before the school files and waits on the money.</p>
+    <div class="who">
+      <span class="pill">Private junior &amp; senior high schools in GASTPE/ESC and the SHS Voucher Program</span>
+      <span class="pill reg">RA 8545 · RA 12327 · DepEd Order 011 s. 2026</span>
+      <span class="pill">One binary, runs on your own machine, offline</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>It is a billing desk, not a spreadsheet of names. You put in every ESC grantee and SHS voucher beneficiary — programme, category, location band, school year, the fees you actually charge, and whether they are enrolled and retained — and the tool does four things with them.</p>
+
+    <p><strong>It prices each claim correctly.</strong> The amount a school is paid per beneficiary is the <strong>lower</strong> of its actual total school fees and the published maximum for that programme, school year, category and location — "whichever is lower", under DepEd Order 011 s. 2026. Charge less than the maximum and you claim your fees; charge more and the claim is capped at the maximum and the school bears the difference. For an <strong>ESC</strong> grantee the maximum is read from the pupil's <strong>Grade 7 entry year</strong>, not the current year, because the ESC rate is fixed at entry.</p>
+
+    <p><strong>It refuses to pretend an unknown is a zero.</strong> If no maximum is loaded for a beneficiary's combination, or the fees were never entered, the claim is marked <em>cannot be priced</em> and the beneficiary is excluded from the billable total — never counted as a clean ₱0 line. A beneficiary who is not enrolled, not retained, or missing a document is listed as <em>not billable</em>, with the reason and the rule, so a documentation gap is loud rather than silent.</p>
+
+    <p><strong>It assembles the packet.</strong> Pick a billing period and the tool lays out the billable grantees, the claimable total summed from them alone, and a separate list of everyone excluded and why. It downloads and prints as a CSV you can carry into your own records.</p>
+
+    <p><strong>It catches the pupil entered twice.</strong> "Dela Cruz, Juan" and "dela cruz juan", or one LRN typed into two rows, are matched with case, spaces and punctuation removed and shown as a possible duplicate beside the grantee they affect, so one pupil is not billed twice.</p>
+
+    <h2>A worked example</h2>
+    <div class="note">
+      <p><strong>These numbers are made up, to show the shape.</strong> The tool starts empty; type in your own grantees and your own fees. Confirm every maximum against the current DepEd order first.</p>
+      <p>Three SHS voucher beneficiaries in a Metro Manila (NCR) school, school year 2026-2027, under the seeded Category A/B/C maximum of ₱22,500:</p>
+      <ul>
+        <li><strong>Juan (Category B), fees ₱25,000.00</strong> → claim capped at the maximum, <strong>₱22,500.00</strong>; the school bears ₱2,500.00.</li>
+        <li><strong>Maria (Category B), fees ₱18,000.00</strong> → claim is her fees, <strong>₱18,000.00</strong> (below the maximum).</li>
+        <li><strong>Pedro (Category A), enrolled but not retained</strong> → <strong>not billable</strong>, excluded from the total, listed with the reason.</li>
+      </ul>
+      <p>Billable total: <strong>₱40,500.00</strong> (₱22,500 + ₱18,000). Until you confirm the maximum against the current order, the packet is stamped <strong>DRAFT — not for filing</strong>.</p>
+    </div>
+
+    <h2>Who it's for</h2>
+    <p>Private junior and senior high schools in DepEd's GASTPE/ESC and SHS Voucher Program — the person who prepares PEAC billing and liquidation, where an error or a late submission delays a reimbursement the school's cash flow depends on.</p>
+
+    <h2>The rules it implements — and how far we could stand behind them</h2>
+    <p>Every statutory amount and deadline ships <strong>unverified and editable</strong>, taken on 22 December 2026 from the sources below. Several are secondary — press reports and a school guide quoting the order, and a single scanned memorandum — because the signed texts were not available to us. The tool treats a figure you have not confirmed as a draft and stamps any packet built on it <strong>DRAFT</strong>.</p>
+    <ul>
+      <li><strong>RA 8545 (GASTPE)</strong> and the newly signed <strong>RA 12327, Basic Education Voucher Assistance Act</strong> (November 2026) are the programme's basis. RA 12327 extends vouchers towards Kindergarten–Grade 12; DepEd has yet to publish its rules and amounts, so grade levels and rates are kept as data here, ready to extend. Its exact start date, and whether it repeals parts of RA 8545, are not settled and are not asserted.</li>
+      <li><strong>DepEd Order 011 s. 2026</strong>, the revised E-GASTPE guidelines, sets the SHS voucher and ESC maximums by school year, location band and category. The category letters A–E changed meaning under this order, so any older A–F logic is wrong. The seeded amounts come from a school guide quoting the order.</li>
+      <li><strong>DepEd Memorandum 031 s. 2026</strong> sets billing dates afresh each school year. The seeded SY 2026-2027 dates come from a single scanned memorandum; the tool refuses to carry a deadline into a school year it does not belong to.</li>
+    </ul>
+    <p>A law never offers to withhold a pupil's report cards, diplomas or transfer papers because government money is late — RA 12327 prohibits that — so this tool has no such option and never will.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre tabindex="0"># build it once, then run the binary anywhere
+go build -o senior-high-voucher-qvr-billing .
+./senior-high-voucher-qvr-billing
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./senior-high-voucher-qvr-billing -addr 127.0.0.1:8137 -data ~/qvr.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to loopback, so it is not reachable from your network unless you change <code>-addr</code> yourself.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Lower-of pricing</h3><p>The claim is the lower of your actual fees and the published maximum, computed in exact centavos with no rounding. Fees above the maximum are capped and flagged.</p></div>
+      <div class="feat"><h3>ESC entry-year rate</h3><p>An ESC grantee is priced from the maximum for their Grade 7 entry year, not the billing year, because the ESC rate is fixed at entry. Leave the entry year blank and the tool says so.</p></div>
+      <div class="feat"><h3>Loud rejections</h3><p>Not enrolled, not retained, a missing document, no maximum loaded, no fees entered — each is listed with its reason and excluded from the total. An unknown is never a reassuring zero.</p></div>
+      <div class="feat"><h3>DRAFT until confirmed</h3><p>Every seeded amount and deadline ships unverified. A packet built on one is stamped DRAFT until you confirm the figure against the current DepEd order.</p></div>
+      <div class="feat"><h3>Fresh dates each year</h3><p>Billing deadlines are per school year. The tool refuses a deadline that belongs to a different year, so last year's dates cannot be reused by accident.</p></div>
+      <div class="feat"><h3>Duplicate catcher</h3><p>A pupil entered twice — same name or same LRN, however spaced or punctuated — is flagged as a possible duplicate beside the grantee it affects.</p></div>
+      <div class="feat"><h3>Your own layout, admitted</h3><p>The billing/liquidation packet uses this tool's own working column layout, stated in the file itself, to be checked against the current prescribed form before filing.</p></div>
+      <div class="feat"><h3>Runs on your machine</h3><p>One JSON file, owner-only, written atomically. Pupils' names and LRNs never leave the machine and never appear in a log or a filename. No network call of any kind.</p></div>
+    </div>
+
+    <h2>Other Open MSME tools for schools</h2>
+    <p>If a different job is yours, these live in the same catalogue — this tool does not try to be them:</p>
+    <pre tabindex="0">TESDA Scholarship Enrollment &amp; Fund-Liquidation Packager
+  https://sreenivas-sadhu-prabhakara.github.io/tesda-scholarship-enrollment-fund/
+Scholarship-Test to Fee-Waiver &amp; Enrollment Engine
+  https://sreenivas-sadhu-prabhakara.github.io/scholarship-test-fee-waiver-enrollment/
+Fee-Installment &amp; Dropout-Risk Tracker
+  https://sreenivas-sadhu-prabhakara.github.io/fee-installment-dropout-risk-tracker/
+Student Records Office: TC, Bonafide &amp; Form 137/138 Generator
+  https://sreenivas-sadhu-prabhakara.github.io/student-records-office-tc-bonafide-form/</pre>
+
+    <div class="note">
+      <p><strong>This is a preparation aid, not a filing service.</strong> It is not the prescribed PEAC/DepEd billing or liquidation form, it submits nothing on your behalf, it is connected to no government system, and it makes no finding about anyone's compliance or eligibility. Every amount and deadline in it is a starting point labelled unverified; confirm each against the current DepEd order before you act.</p>
+      <p>Amounts, categories and deadlines change by school year and by DepEd issuance. The tool's arithmetic follows your figure once you have set and confirmed one.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

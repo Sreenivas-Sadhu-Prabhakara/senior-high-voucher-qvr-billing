@@ -1,0 +1,19 @@
+# the built binary
+/senior-high-voucher-qvr-billing
+/senior-high-voucher-qvr-billing.exe
+
+# the roster — these are pupils' names, LRNs and a school's billing figures, never commit them
+*-data.json
+*-data.json.tmp-*
+qvr-billing-packet*.csv
+qvr-roster*.csv
+
+# working and build output
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

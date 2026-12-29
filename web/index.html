@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Senior-High Voucher (QVR) Billing &amp; Liquidation Desk · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> QVR Billing &amp; Liquidation <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">GASTPE · ESC &amp; SHS Voucher · Philippines</p>
+    <h1>Senior-High Voucher (QVR) billing &amp; liquidation desk</h1>
+    <p class="lede">Keep your ESC grantees and SHS voucher beneficiaries in one roster, price each one's claim as the lower of your actual fees and the published maximum, and assemble a PEAC/DepEd billing and liquidation packet that flags every beneficiary whose documents would be rejected — before you file.</p>
+    <div class="who">
+      <span class="pill">Private junior &amp; senior high schools in GASTPE/ESC and the SHS Voucher Program</span>
+      <span class="pill reg">RA 8545 · RA 12327 · DepEd Order 011 s. 2026</span>
+      <span class="pill">Runs on your machine · no network</span>
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="billing" aria-pressed="true">Billing &amp; liquidation</button>
+    <button type="button" data-tab="roster" aria-pressed="false">Grantee roster</button>
+    <button type="button" data-tab="grantee" aria-pressed="false">Add or edit a grantee</button>
+    <button type="button" data-tab="rates" aria-pressed="false">Rates</button>
+    <button type="button" data-tab="periods" aria-pressed="false">Billing periods</button>
+    <button type="button" data-tab="school" aria-pressed="false">School &amp; data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── billing & liquidation ───────── -->
+  <section class="card panel" id="panel-billing">
+    <h2>Assemble a billing &amp; liquidation packet</h2>
+    <div class="field">
+      <label for="billing-period">Billing period</label>
+      <select id="billing-period"></select>
+    </div>
+    <div id="billing-deadline" class="deadline-line"></div>
+    <div id="billing-draft"></div>
+    <div class="counts" id="billing-counts"></div>
+    <div class="btnrow">
+      <a class="btn primary" id="packet-download" href="#">Download the packet (CSV)</a>
+      <button class="btn ghost" type="button" id="packet-print">Print it</button>
+    </div>
+    <h3 class="sub">Billable — these go on the claim</h3>
+    <div class="tablewrap" tabindex="0">
+      <table class="breakdown board" id="billable-table">
+        <thead><tr>
+          <th>Grantee</th><th>LRN</th><th>Category</th><th>Rate year</th>
+          <th class="num">Actual fees</th><th class="num">Maximum</th><th class="num">Claimable</th><th>Checks</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="billable-empty" hidden>No billable grantee for this period yet.</p>
+    <h3 class="sub">Not billable — excluded from the total</h3>
+    <div id="rejected-body"></div>
+    <p class="note">The claimable amount is the <strong>lower</strong> of your actual total school fees and the maximum for the grantee's programme, school year, category and location — "whichever is lower", under DepEd Order 011 s. 2026. A grantee with no maximum loaded, no fees entered, or a documentation or retention gap is listed below as <em>not billable</em> and never counted as a ₱0 claim. A packet built on an amount you have not confirmed is stamped <strong>DRAFT</strong>.</p>
+  </section>
+
+  <!-- ───────── roster ───────── -->
+  <section class="card panel" id="panel-roster" hidden>
+    <h2>Grantee roster</h2>
+    <div class="row2">
+      <div class="field">
+        <label for="roster-program">Programme</label>
+        <select id="roster-program"><option value="">All</option></select>
+      </div>
+      <div class="field">
+        <label for="roster-year">School year</label>
+        <select id="roster-year"><option value="">All</option></select>
+      </div>
+    </div>
+    <div class="counts" id="roster-counts"></div>
+    <div class="tablewrap" tabindex="0">
+      <table class="breakdown board" id="roster-table">
+        <thead><tr>
+          <th>Grantee</th><th>Programme</th><th>Year</th><th class="num">Claimable</th><th>Status</th><th></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="roster-empty" hidden>No grantee on the roster yet. Add one under "Add or edit a grantee".</p>
+  </section>
+
+  <!-- ───────── add or edit a grantee ───────── -->
+  <section class="card panel" id="panel-grantee" hidden>
+    <h2>Add or edit a grantee</h2>
+    <form id="grantee-form" autocomplete="off">
+      <input type="hidden" id="g-id">
+      <div class="row2">
+        <div class="field">
+          <label for="g-program">Programme</label>
+          <select id="g-program"></select>
+        </div>
+        <div class="field">
+          <label for="g-lrn">Learner Reference Number (LRN) <span class="hint">stays on this machine</span></label>
+          <div class="inp"><input type="text" id="g-lrn" inputmode="numeric" placeholder="123456789012"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="g-last">Last name</label>
+          <div class="inp"><input type="text" id="g-last" required placeholder="Dela Cruz"></div>
+        </div>
+        <div class="field">
+          <label for="g-first">First name</label>
+          <div class="inp"><input type="text" id="g-first" placeholder="Juan"></div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="g-grade">Grade level</label>
+          <div class="inp"><input type="text" id="g-grade" placeholder="11"></div>
+        </div>
+        <div class="field">
+          <label for="g-category">Category <span class="hint">A–E, DO 011 s. 2026</span></label>
+          <select id="g-category">
+            <option value="">— not set —</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="E">E</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="g-location">Location band</label>
+          <select id="g-location"></select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="g-year">Billing school year</label>
+          <div class="inp"><input type="text" id="g-year" required placeholder="2026-2027"></div>
+        </div>
+        <div class="field">
+          <label for="g-entry">Grade 7 entry year <span class="hint">ESC only; fixes the ESC rate</span></label>
+          <div class="inp"><input type="text" id="g-entry" placeholder="2026-2027"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="g-fees">Actual total school fees for the year <span class="hint">pesos, e.g. 20,000.00</span></label>
+        <div class="inp has-pre"><span class="pre">₱</span><input type="text" id="g-fees" inputmode="decimal" placeholder="20,000.00"></div>
+      </div>
+      <div class="toggles">
+        <label for="g-enrolled"><input type="checkbox" id="g-enrolled"> Enrolled for this billing period</label>
+        <label for="g-retained"><input type="checkbox" id="g-retained"> Retained at the billing cut-off</label>
+      </div>
+      <h3 class="sub">Documentation</h3>
+      <p class="hint">This is the tool's own working checklist of the evidence a billing/liquidation packet usually rests on — <strong>not</strong> the prescribed document list of any DepEd order. Edit it to match what PEAC asks of you. A grantee with any box unticked is excluded from the claim.</p>
+      <div id="g-docs"></div>
+      <div class="row2">
+        <div class="field">
+          <label for="g-doc-name">Add a document</label>
+          <div class="inp"><input type="text" id="g-doc-name" placeholder="e.g. Barangay certificate"></div>
+        </div>
+        <div class="field doc-add-btn">
+          <button class="btn ghost" type="button" id="g-doc-add">Add it</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="g-notes">Notes <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="g-notes"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save this grantee</button>
+        <button class="btn ghost" type="reset">Clear the form</button>
+      </div>
+      <div id="g-preview"></div>
+    </form>
+  </section>
+
+  <!-- ───────── rates ───────── -->
+  <section class="card panel" id="panel-rates" hidden>
+    <h2>Voucher &amp; ESC maximums</h2>
+    <p class="hint">Every amount here is <strong>editable</strong> and ships <strong>unverified</strong>. The figures below were taken on 22 December 2026 from a school guide quoting DepEd Order 011 s. 2026 and a news report; the category letters changed meaning under DO 011 s. 2026. <strong>Confirm each line against the current DepEd order</strong> — until you do, any packet that uses it is stamped DRAFT. The claim is the lower of your fees and the maximum for the school year, location band and category.</p>
+    <div id="rates-body"></div>
+    <h3 class="sub">Add a rate line</h3>
+    <form id="rate-form" class="editrow" autocomplete="off">
+      <div class="row3">
+        <div class="field">
+          <label for="r-program">Programme</label>
+          <select id="r-program"></select>
+        </div>
+        <div class="field">
+          <label for="r-year">School year</label>
+          <div class="inp"><input type="text" id="r-year" required placeholder="2026-2027"></div>
+        </div>
+        <div class="field">
+          <label for="r-cats">Categories <span class="hint">comma-separated, blank = all</span></label>
+          <div class="inp"><input type="text" id="r-cats" placeholder="A,B,C"></div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="r-ncr">Metro Manila (NCR)</label>
+          <div class="inp has-pre"><span class="pre">₱</span><input type="text" id="r-ncr" inputmode="decimal" placeholder="22,500.00"></div>
+        </div>
+        <div class="field">
+          <label for="r-huc">Other highly urbanised city</label>
+          <div class="inp has-pre"><span class="pre">₱</span><input type="text" id="r-huc" inputmode="decimal" placeholder="20,000.00"></div>
+        </div>
+        <div class="field">
+          <label for="r-else">Elsewhere</label>
+          <div class="inp has-pre"><span class="pre">₱</span><input type="text" id="r-else" inputmode="decimal" placeholder="17,500.00"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="r-note">Grade note <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="r-note" placeholder="incoming Grade 7"></div>
+        </div>
+        <div class="field">
+          <label for="r-source">Source <span class="hint">where you checked it</span></label>
+          <div class="inp"><input type="text" id="r-source" placeholder="DepEd Order 011 s. 2026"></div>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Add this rate line</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── billing periods ───────── -->
+  <section class="card panel" id="panel-periods" hidden>
+    <h2>Billing periods &amp; deadlines</h2>
+    <p class="hint">DepEd sets <strong>fresh dates every school year</strong> (DepEd Memorandum 031 s. 2026). The seeded 2026-2027 dates come from a single scanned memorandum and ship <strong>unverified</strong>. This tool refuses to carry a deadline into a school year it does not belong to, so last year's dates cannot be reused by accident — but confirm the dates for your year before you rely on them.</p>
+    <div id="periods-body"></div>
+    <h3 class="sub">Add a billing period</h3>
+    <form id="period-form" class="editrow" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="p-label">Label</label>
+          <div class="inp"><input type="text" id="p-label" placeholder="SHS voucher billing, SY 2027-2028"></div>
+        </div>
+        <div class="field">
+          <label for="p-program">Programme</label>
+          <select id="p-program"></select>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="p-year">School year</label>
+          <div class="inp"><input type="text" id="p-year" required placeholder="2027-2028"></div>
+        </div>
+        <div class="field">
+          <label for="p-create">Create statements by</label>
+          <div class="inp"><input type="date" id="p-create"></div>
+        </div>
+        <div class="field">
+          <label for="p-submit">Submit to PEAC by</label>
+          <div class="inp"><input type="date" id="p-submit"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="p-source">Source <span class="hint">the memorandum you read</span></label>
+        <div class="inp"><input type="text" id="p-source" placeholder="DepEd Memorandum, SY 2027-2028"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Add this period</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── school & data ───────── -->
+  <section class="card panel" id="panel-school" hidden>
+    <h2>School &amp; data</h2>
+    <h3 class="sub">Your school</h3>
+    <div class="row2">
+      <div class="field">
+        <label for="s-name">School name</label>
+        <div class="inp"><input type="text" id="s-name"></div>
+      </div>
+      <div class="field">
+        <label for="s-id">DepEd school ID <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="s-id"></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="s-location">Location band</label>
+        <select id="s-location"></select>
+      </div>
+      <div class="field">
+        <label for="s-note">Note <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="s-note"></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="school-save">Save school details</button>
+    </div>
+
+    <h3 class="sub">Export the roster</h3>
+    <p class="hint">The whole roster, with each grantee's priced claim, as one CSV for your own records. Its layout is this tool's own, not a prescribed form.</p>
+    <div class="btnrow">
+      <a class="btn ghost" id="roster-export" href="api/roster.csv" download="qvr-roster.csv">Download the roster (CSV)</a>
+    </div>
+
+    <h3 class="sub">Where your data lives</h3>
+    <p class="hint">Everything is in one JSON file, written with owner-only permissions. It holds pupils' names, their learner reference numbers and your billing figures. Back it up by copying that file. No name or LRN ever appears in a log line or an export filename, and nothing leaves this machine.</p>
+    <pre tabindex="0" id="data-file-full"></pre>
+
+    <h3 class="sub">Scope &amp; accuracy</h3>
+    <p class="hint">This tool prepares a school's own working documents. It is not the prescribed PEAC/DepEd billing or liquidation form, it files nothing on your behalf, it is connected to no DepEd or PEAC system, and it never offers to withhold a pupil's records over a late voucher payment — RA 12327 forbids that. It knows only what you type in: a grantee you did not add cannot appear, and a figure you did not confirm is treated as a draft.</p>
+    <pre tabindex="0">Official references (plain text, to copy into your own browser)
+  PEAC                 https://peac.org.ph
+  DepEd                https://www.deped.gov.ph</pre>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your roster stays on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
