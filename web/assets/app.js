@@ -20,6 +20,9 @@
   }
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
   function byId(id) { return document.getElementById(id); }
+  // lab tags a table cell with the column heading, so each row can stack under
+  // its own labels on a phone (the money columns must never scroll out of sight).
+  function lab(node, label) { node.setAttribute("data-label", label); return node; }
 
   function flash(message, level) {
     var box = byId("flash");
@@ -202,17 +205,17 @@
     byId("billable-empty").hidden = billable.length > 0;
     billable.forEach(function (c) {
       var b = c.beneficiary, tr = el("tr");
-      var name = el("td");
+      var name = lab(el("td", "rich"), "Grantee");
       name.appendChild(el("strong", null, displayName(b)));
       name.appendChild(el("span", "sub2", b.program === "esc" ? "ESC" : "Voucher"));
       tr.appendChild(name);
-      tr.appendChild(el("td", "mono", b.lrn || "—"));
-      tr.appendChild(el("td", null, b.category || "—"));
-      tr.appendChild(el("td", "mono", c.rateYear + (c.rateFromEntry ? " (entry)" : "")));
-      tr.appendChild(el("td", "num mono", peso(b.actualFees)));
-      tr.appendChild(el("td", "num mono", peso(c.maxAmount)));
-      tr.appendChild(el("td", "num mono strong-num", peso(c.claimable)));
-      var checks = el("td", "checks");
+      tr.appendChild(lab(el("td", "mono", b.lrn || "—"), "LRN"));
+      tr.appendChild(lab(el("td", null, b.category || "—"), "Category"));
+      tr.appendChild(lab(el("td", "mono", c.rateYear + (c.rateFromEntry ? " (entry)" : "")), "Rate year"));
+      tr.appendChild(lab(el("td", "num mono", peso(b.actualFees)), "Actual fees"));
+      tr.appendChild(lab(el("td", "num mono", peso(c.maxAmount)), "Maximum"));
+      tr.appendChild(lab(el("td", "num mono strong-num", peso(c.claimable)), "Claimable"));
+      var checks = lab(el("td", "checks rich"), "Checks");
       c.flags.forEach(function (f) { checks.appendChild(flagChip(f)); });
       if (!c.flags.length) checks.appendChild(el("span", "ok-tick", "ok"));
       tr.appendChild(checks);
@@ -270,19 +273,19 @@
     byId("roster-empty").hidden = data.claims.length > 0;
     data.claims.forEach(function (c) {
       var b = c.beneficiary, tr = el("tr", c.billable ? null : "gone");
-      var name = el("td");
+      var name = lab(el("td", "rich"), "Grantee");
       name.appendChild(el("strong", null, displayName(b)));
       if (b.lrn) name.appendChild(el("span", "sub2", "LRN " + b.lrn));
       if (c.lookAlikes && c.lookAlikes.length) name.appendChild(el("span", "sub2 warn-text", "look-alike: " + c.lookAlikes[0].reason));
       tr.appendChild(name);
-      tr.appendChild(el("td", null, b.program === "esc" ? "ESC" : "Voucher"));
-      tr.appendChild(el("td", "mono", b.schoolYear));
-      tr.appendChild(el("td", "num mono", c.priceable ? peso(c.claimable) : "—"));
-      var st = el("td");
+      tr.appendChild(lab(el("td", null, b.program === "esc" ? "ESC" : "Voucher"), "Programme"));
+      tr.appendChild(lab(el("td", "mono", b.schoolYear), "Year"));
+      tr.appendChild(lab(el("td", "num mono", c.priceable ? peso(c.claimable) : "—"), "Claimable"));
+      var st = lab(el("td"), "Status");
       st.appendChild(el("span", "chip " + (c.billable ? "green" : c.priceable ? "red" : "amber"),
         c.billable ? "billable" : c.priceable ? "rejected" : "cannot price"));
       tr.appendChild(st);
-      var acts = el("td", "acts");
+      var acts = el("td", "acts rich");
       var edit = el("button", null, "Edit"); edit.type = "button";
       edit.addEventListener("click", function () { loadIntoForm(b); });
       acts.appendChild(edit);

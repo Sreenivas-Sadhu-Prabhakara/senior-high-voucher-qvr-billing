@@ -132,6 +132,21 @@ table.board button.danger:hover { color: var(--bad); border-color: var(--bad); }
   .row2, .row3 { grid-template-columns: 1fr; }
   .counts .c { flex-basis: calc(50% - 5px); }
   .brand .tag { display: none; }
+
+  /* Stack each table row under its own labels so no column — least of all the
+     claimable amount — scrolls off the right edge of a phone (trap 19). */
+  .tablewrap { overflow-x: visible; }
+  table.board { min-width: 0; }
+  table.board thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  table.board tr { display: block; border: 1px solid var(--line); border-radius: 10px; margin: 0 0 10px; padding: 4px 11px; }
+  table.board td { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 6px 0; border: none; text-align: right; }
+  table.board td + td { border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+  table.board td::before { content: attr(data-label); font-weight: 600; color: var(--ink-2); text-align: left; flex: 0 0 auto; }
+  table.board td.rich { display: block; text-align: left; }
+  table.board td.rich::before { display: block; margin-bottom: 4px; }
+  table.board td.checks .chip { margin: 3px 6px 0 0; }
+  table.board td.acts { display: flex; gap: 10px; }
+  table.board td.acts::before { display: none; }
 }
 
 @media print {
