@@ -451,6 +451,7 @@
         wrap.appendChild(el("span", "pre", "\u20b1"));
         var inp = document.createElement("input");
         inp.type = "text"; inp.value = fmtCentavos(line[pair[1]]); inp.setAttribute("data-k", pair[1]);
+        inp.setAttribute("aria-label", pair[0] + " maximum, pesos");
         wrap.appendChild(inp); f.appendChild(wrap); grid.appendChild(f);
       });
       card.appendChild(grid);
@@ -522,6 +523,7 @@
         var wrap = el("div", "inp");
         var inp = document.createElement("input");
         inp.type = "date"; inp.value = p[pair[1]] || ""; inp.setAttribute("data-k", pair[1]);
+        inp.setAttribute("aria-label", pair[0]);
         wrap.appendChild(inp); f.appendChild(wrap); grid.appendChild(f);
       });
       card.appendChild(grid);

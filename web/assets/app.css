@@ -41,17 +41,20 @@
 .chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono);
   font-size: .72rem; padding: 3px 8px; border-radius: 6px; white-space: normal;
   border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); max-width: 100%; }
-.chip.red { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
-.chip.amber { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
-.chip.green { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+/* Small coloured text is darkened toward --ink in light themes and lightened
+   toward it in dark ones, so it keeps WCAG AA contrast on a tinted background
+   either way (trap 18). */
+.chip.red { color: color-mix(in srgb, var(--bad) 72%, var(--ink)); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
+.chip.amber { color: color-mix(in srgb, var(--warn) 62%, var(--ink)); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
+.chip.green { color: color-mix(in srgb, var(--ok) 70%, var(--ink)); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
 
 /* basis labels (confirmed / unverified) */
 .basis { display: inline-block; font-family: var(--mono); font-size: .68rem; padding: 2px 7px;
   border-radius: 5px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-3); }
 .basis.statute { color: var(--tool-text); border-color: color-mix(in srgb, var(--tool) 35%, var(--line)); }
-.basis.convention { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
-.basis.red { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
-.basis.amber { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+.basis.convention { color: color-mix(in srgb, var(--warn) 62%, var(--ink)); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+.basis.red { color: color-mix(in srgb, var(--bad) 72%, var(--ink)); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
+.basis.amber { color: color-mix(in srgb, var(--warn) 62%, var(--ink)); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
 
 /* tables */
 .tablewrap { overflow-x: auto; }
@@ -59,7 +62,7 @@ table.board { min-width: 720px; }
 table.board td.mono { font-family: var(--mono); font-size: .8rem; }
 table.board td.strong-num { font-weight: 700; }
 table.board td .sub2 { display: block; font-size: .76rem; color: var(--ink-3); }
-table.board td .sub2.warn-text { color: var(--warn); }
+table.board td .sub2.warn-text { color: color-mix(in srgb, var(--warn) 62%, var(--ink)); }
 table.board tr.gone td { background: color-mix(in srgb, var(--bad) 7%, transparent); }
 table.board td.checks { max-width: 280px; }
 table.board td.checks .chip { margin: 2px 2px 0 0; }
@@ -93,7 +96,7 @@ table.board button.danger:hover { color: var(--bad); border-color: var(--bad); }
 .reject-card ul { margin: 8px 0 0; padding-left: 18px; }
 .reject-card li { font-size: .84rem; color: var(--ink-2); margin: 4px 0; }
 .reject-card li .rule { display: block; font-size: .76rem; color: var(--ink-3); }
-.lookalike { font-size: .8rem; color: var(--warn); margin: 8px 0 0; display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
+.lookalike { font-size: .8rem; color: color-mix(in srgb, var(--warn) 62%, var(--ink)); margin: 8px 0 0; display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
 .lookalike .la { font-family: var(--mono); font-size: .74rem; border: 1px solid color-mix(in srgb, var(--warn) 40%, var(--line));
   border-radius: 5px; padding: 1px 6px; }
 
